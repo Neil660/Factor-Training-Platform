@@ -1,0 +1,18 @@
+{
+  "name": "stock-selection",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm --filter @stock/client dev",
+    "dev:client": "pnpm --filter @stock/client dev",
+    "dev:backend": "cmd /c scripts\\start_backend.bat",
+    "dev:all": "concurrently -n \"前端,后端\" -c \"cyan,green\" \"pnpm dev:client\" \"pnpm dev:backend\"",
+    "start": "pnpm dev",
+    "stop": "node scripts/stop.mjs",
+    "init-data": "python scripts/init_data.py",
+    "daily-update": "python scripts/daily_update.py"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
